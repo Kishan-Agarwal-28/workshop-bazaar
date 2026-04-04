@@ -34,14 +34,14 @@ function initData() {
 // ---------------------------------------------------------------------------
 
 const USERS = [
-  { username: 'admin',   password: 'admin123',  role: 'admin'   },
-  { username: 'student', password: 'pass1234',  role: 'student' }
+  { username: 'admin', password: 'admin123', role: 'admin' },
+  { username: 'student', password: 'pass1234', role: 'student' }
 ];
 
 function login() {
   const username = document.getElementById('login-username').value.trim();
   const password = document.getElementById('login-password').value;
-  const errorEl  = document.getElementById('login-error');
+  const errorEl = document.getElementById('login-error');
 
   const match = USERS.find(u => u.username === username && u.password === password);
 
@@ -128,7 +128,37 @@ function searchProducts() {
 //   6. Call renderProducts() to update the grid.
 //   7. Reset the form.
 function addProduct(event) {
-  // TODO: Write your implementation here
+  event.preventDefault();
+
+  const titleInput = document.getElementById('new-title').value;
+  const descInput = document.getElementById('new-desc').value;
+  const priceInput = parseFloat(document.getElementById('new-price').value);
+  const categoryInput = document.getElementById('new-category').value;
+
+  const storedProducts = localStorage.getItem('products');
+  let products = storedProducts ? JSON.parse(storedProducts) : [];
+
+  const newProduct = {
+    id: Date.now(),
+    title: titleInput,
+    description: descInput,
+    price: priceInput,
+    category: categoryInput,
+    seller: localStorage.getItem('session-user') || 'anonymous'
+  };
+
+  products.push(newProduct);
+  localStorage.setItem('products', JSON.stringify(products));
+
+  if (typeof renderProducts === 'function') {
+    renderProducts();
+  } else {
+    console.warn("renderProducts function is not defined yet.");
+  }
+
+  document.getElementById('add-product-form').reset();
+
+  alert('Product added successfully!');
 }
 
 // ---------------------------------------------------------------------------
@@ -137,7 +167,7 @@ function addProduct(event) {
 
 function renderReviews() {
   const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
-  const params  = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(window.location.search);
   const urlReview = params.get('review');
 
   const container = document.getElementById('reviews-container');
@@ -160,9 +190,9 @@ function renderReviews() {
 
 function submitReview(event) {
   event.preventDefault();
-  const reviews   = JSON.parse(localStorage.getItem('reviews')) || [];
-  const reviewer  = document.getElementById('reviewer-name').value;
-  const text      = document.getElementById('review-text').value;
+  const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+  const reviewer = document.getElementById('reviewer-name').value;
+  const text = document.getElementById('review-text').value;
   const productId = parseInt(document.getElementById('review-product-id').value, 10);
 
   reviews.push({
@@ -183,10 +213,10 @@ function submitReview(event) {
 // ---------------------------------------------------------------------------
 
 function addToCart(btn) {
-  const cart  = JSON.parse(localStorage.getItem('cart')) || [];
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
   const price = parseFloat(btn.getAttribute('data-price'));
   const title = btn.getAttribute('data-title');
-  const id    = parseInt(btn.getAttribute('data-id'), 10);
+  const id = parseInt(btn.getAttribute('data-id'), 10);
 
   cart.push({ id, title, price });
   localStorage.setItem('cart', JSON.stringify(cart));
@@ -194,9 +224,9 @@ function addToCart(btn) {
 }
 
 function renderCart() {
-  const cart      = JSON.parse(localStorage.getItem('cart')) || [];
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
   const container = document.getElementById('cart-items');
-  const totalEl   = document.getElementById('cart-total');
+  const totalEl = document.getElementById('cart-total');
   container.innerHTML = '';
 
   let total = 0;

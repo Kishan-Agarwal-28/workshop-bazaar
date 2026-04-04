@@ -3,7 +3,9 @@
    ===================================================== */
 
 /* ----- Reset & Base ----- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -58,6 +60,41 @@ textarea {
    Suggested properties: background colour, flexbox layout,
    logo font size, link spacing, and a sticky position. */
 
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #000000;
+  padding: 10px 20px;
+}
+
+.navbar button{
+  background-color: #000000;
+  
+  color: rgb(255, 255, 255);
+}
+.login-btn{
+  background-color: white;
+  text-weight : 700;
+}
+.navbar button:hover{
+  background-color: white;
+  color: black;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 5px;
+}
+
+
+
 
 /* ----- Hero / Search ----- */
 .hero {
@@ -99,7 +136,7 @@ section {
   background: #fff;
   border-radius: 8px;
   padding: 1.5rem;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 section h2 {
@@ -121,6 +158,74 @@ section h2 {
    Style it here: add a border, border-radius, padding, image placeholder,
    a title style, a price style, and an "Add to Cart" button style.
    Make it look polished – this is the most visible part of the marketplace! */
+
+.product-card {
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  background-color: #f4f4f4;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 14px;
+}
+
+.product-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #666666;
+  margin: 0 0 16px 0;
+  flex-grow: 1;
+}
+
+.product-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0077ff;
+  margin-bottom: 16px;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  background-color: #0077ff;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #005ce6;
+}
 
 
 /* ----- Reviews ----- */
@@ -164,7 +269,7 @@ section h2 {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
