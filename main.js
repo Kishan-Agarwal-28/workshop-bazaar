@@ -7,13 +7,26 @@
 // ---------------------------------------------------------------------------
 
 function initData() {
-  if (!localStorage.getItem('products')) {
-    const defaultProducts = [
-      { id: 1, title: 'Engineering Mathematics – 3rd Ed.', description: 'Lightly used, no annotations.', price: 299, category: 'Books', seller: 'alice' },
-      { id: 2, title: 'Scientific Calculator FX-991ES', description: 'Works perfectly, all functions intact.', price: 450, category: 'Stationery', seller: 'bob' },
-      { id: 3, title: 'Noise-Cancelling Headphones', description: 'Great for focused study sessions.', price: 1200, category: 'Electronics', seller: 'charlie' }
-    ];
+  const defaultProducts = [
+    { id: 1, title: 'Engineering Mathematics – 3rd Ed.', description: 'Lightly used, no annotations.', price: 299, category: 'Books', seller: 'alice' },
+    { id: 2, title: 'Scientific Calculator FX-991ES', description: 'Works perfectly, all functions intact.', price: 450, category: 'Stationery', seller: 'bob' },
+    { id: 3, title: 'Noise-Cancelling Headphones', description: 'Great for focused study sessions.', price: 1200, category: 'Electronics', seller: 'charlie' },
+    { id: 4, title: 'Laptop Stand Adjustable', description: 'Ergonomic design for better posture.', price: 800, category: 'Electronics', seller: 'diana' },
+    { id: 5, title: 'Organic Chemistry Textbook', description: 'Comprehensive guide with diagrams.', price: 650, category: 'Books', seller: 'eve' },
+    { id: 6, title: 'Colorful Pens Set (12 pcs)', description: 'Perfect for note-taking and highlighting.', price: 150, category: 'Stationery', seller: 'frank' },
+    { id: 7, title: 'Wireless Mouse', description: 'Smooth and responsive for daily use.', price: 300, category: 'Electronics', seller: 'grace' },
+    { id: 8, title: 'Physics Study Guide', description: 'Includes solved problems and tips.', price: 400, category: 'Books', seller: 'henry' }
+  ];
+
+  const storedProducts = JSON.parse(localStorage.getItem('products')) || [];
+  if (storedProducts.length === 0) {
     localStorage.setItem('products', JSON.stringify(defaultProducts));
+  } else {
+    const existingIds = new Set(storedProducts.map(p => p.id));
+    const missingDefaults = defaultProducts.filter(p => !existingIds.has(p.id));
+    if (missingDefaults.length > 0) {
+      localStorage.setItem('products', JSON.stringify([...storedProducts, ...missingDefaults]));
+    }
   }
 
   if (!localStorage.getItem('reviews')) {
@@ -40,7 +53,7 @@ const USERS = [
 
 function login() {
   const username = document.getElementById('login-username').value.trim();
-  const password = document.getElementById('login-password').value;
+  const password = document.getElementById('login-password').value.trim();
   const errorEl  = document.getElementById('login-error');
 
   const match = USERS.find(u => u.username === username && u.password === password);
@@ -69,6 +82,17 @@ function applyRoleBasedUI() {
     adminPanel.style.display = 'none';
   } else {
     adminPanel.style.display = 'block';
+  }
+
+  const user = localStorage.getItem('session-user');
+  const loginBtn = document.getElementById('login-btn');
+  const logoutBtn = document.getElementById('logout-btn');
+  if (user) {
+    loginBtn.style.display = 'none';
+    logoutBtn.style.display = 'block';
+  } else {
+    loginBtn.style.display = 'block';
+    logoutBtn.style.display = 'none';
   }
 }
 
@@ -116,19 +140,37 @@ function searchProducts() {
 // Add New Product
 // ---------------------------------------------------------------------------
 
-// TODO: Implement the addProduct function.
-// This function is called when the "Sell an Item" form is submitted.
-// Steps:
-//   1. Prevent the default form submission with event.preventDefault().
-//   2. Read the values from #new-title, #new-desc, #new-price, #new-category.
-//   3. Load the current products array from localStorage.
-//   4. Create a new product object with a unique id, the form values, and
-//      seller = localStorage.getItem('session-user') || 'anonymous'.
-//   5. Push the new product into the array and save it back to localStorage.
-//   6. Call renderProducts() to update the grid.
-//   7. Reset the form.
 function addProduct(event) {
-  // TODO: Write your implementation here
+  event.preventDefault();
+
+  const title = document.getElementById('new-title').value.trim();
+  const desc = document.getElementById('new-desc').value.trim();
+  const price = parseFloat(document.getElementById('new-price').value);
+  const category = document.getElementById('new-category').value.trim();
+
+  if (!title || !desc || isNaN(price) || price < 0 || !category) {
+    alert('Please fill in all fields with valid values.');
+    return;
+  }
+
+  const products = JSON.parse(localStorage.getItem('products')) || [];
+  const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+  const seller = localStorage.getItem('session-user') || 'anonymous';
+
+  const newProduct = {
+    id: newId,
+    title: title,
+    description: desc,
+    price: price,
+    category: category,
+    seller: seller
+  };
+
+  products.push(newProduct);
+  localStorage.setItem('products', JSON.stringify(products));
+
+  renderProducts();
+  document.getElementById('add-product-form').reset();
 }
 
 // ---------------------------------------------------------------------------
@@ -223,13 +265,8 @@ function removeFromCart(index) {
 }
 
 function checkout() {
-  const cartItems = document.querySelectorAll('#cart-items .cart-item');
-  let total = 0;
-
-  cartItems.forEach(item => {
-    const priceEl = item.querySelector('[data-price]');
-    total += parseFloat(priceEl.getAttribute('data-price'));
-  });
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let total = cart.reduce((sum, item) => sum + item.price, 0);
 
   alert(`Order placed! Total charged: ₹${total.toFixed(2)}`);
   localStorage.setItem('cart', JSON.stringify([]));

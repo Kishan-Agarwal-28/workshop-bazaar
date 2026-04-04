@@ -58,6 +58,49 @@ textarea {
    Suggested properties: background colour, flexbox layout,
    logo font size, link spacing, and a sticky position. */
 
+nav {
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #4a90e2;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #333;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #4a90e2;
+}
+
+.nav-auth button {
+  /* already styled globally */
+}
+
 
 /* ----- Hero / Search ----- */
 .hero {
@@ -111,9 +154,11 @@ section h2 {
 
 /* ----- Product Grid ----- */
 #product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  display: flex;
+  flex-direction: row;
+  overflow-x: scroll;
   gap: 1.2rem;
+  padding-bottom: 0.5rem; /* For scrollbar space */
 }
 
 /* TODO: Product Card Styles
@@ -121,6 +166,61 @@ section h2 {
    Style it here: add a border, border-radius, padding, image placeholder,
    a title style, a price style, and an "Add to Cart" button style.
    Make it look polished – this is the most visible part of the marketplace! */
+
+.product-card {
+  flex: 0 0 220px; /* Fixed width for horizontal scroll */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.product-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.product-desc {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.product-price {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #4a90e2;
+  margin-bottom: 0.5rem;
+}
+
+.product-category {
+  font-size: 0.8rem;
+  color: #999;
+  margin-bottom: 1rem;
+}
+
+.product-card button {
+  width: 100%;
+  padding: 0.5rem;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.product-card button:hover {
+  background: #357abd;
+}
 
 
 /* ----- Reviews ----- */
